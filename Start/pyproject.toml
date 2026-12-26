@@ -1,0 +1,21 @@
+[project]
+name = "start"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "fastapi>=0.168.5",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.6",
+    "langchain-google-genai>=4.6.1",
+    "langchain-groq>=1.2.1",
+    "langchain-mistralai>=1.2.1",
+    "python-dotenv>=1.2.5",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
+    "tiktoken>=0.14.0",
+    "uvicorn[standard]>=0.58.0",
+]
