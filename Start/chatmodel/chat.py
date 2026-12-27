@@ -12,3 +12,4 @@ model = init_chat_model(
 response = model.invoke("What is the capital of France?")
 
 print(response.content)
+
