@@ -15,3 +15,5 @@ model = ChatHuggingFace(llm=llm)
 response = model.invoke("Who are you?")
 
 print(response.content)
+
+#wont work no money lmao 
