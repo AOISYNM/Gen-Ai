@@ -1,0 +1,60 @@
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LLM Providers
+langchain-groq
+langchain-mistralai
+langchain-huggingface
+
+# Hugging Face & Embeddings
+huggingface-hub
+sentence-transformers
+transformers
+tokenizers
+torch
+
+# Vector Databases
+chromadb
+langchain-chroma
+faiss-cpu
+
+# FastAPI Backend
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+
+# Environment & Configuration
+python-dotenv
+PyYAML
+
+# Document Processing
+pypdf
+python-docx
+openpyxl
+beautifulsoup4
+lxml
+
+# Data Processing
+numpy
+pandas
+
+# HTTP & Async
+requests
+httpx
+aiohttp
+
+# Tokenization
+tiktoken
+
+# Development & Testing
+ipykernel
+jupyter
+pytest
+pytest-asyncio
+ruff
