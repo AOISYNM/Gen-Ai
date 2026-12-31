@@ -1,7 +1,7 @@
 import time
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # or keep langchain_community if not installed yet
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -10,10 +10,7 @@ load_dotenv()
 loader = PyPDFLoader("document loader/deeplearning.pdf")
 docs = loader.load()
 
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=200,
-)
+splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 chunks = splitter.split_documents(docs)
 
 embedding_model = GoogleGenerativeAIEmbeddings(
@@ -27,10 +24,13 @@ vectorstore = Chroma(
     persist_directory="chroma_db",
 )
 
-BATCH_SIZE = 50
-SLEEP_SECONDS = 35  # keeps average pacing safely under 100 req/min
+print(f"Already stored in Chroma: {vectorstore._collection.count()} chunks")
 
-for start in range(0, len(chunks), BATCH_SIZE):
+START_INDEX = 800  # pick up right after the last indexed batch
+BATCH_SIZE = 50
+SLEEP_SECONDS = 35
+
+for start in range(START_INDEX, len(chunks), BATCH_SIZE):
     batch = chunks[start : start + BATCH_SIZE]
     for attempt in range(5):
         try:
@@ -41,7 +41,10 @@ for start in range(0, len(chunks), BATCH_SIZE):
             msg = str(exc)
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
                 wait = 20 * (attempt + 1)
-                print(f"Rate limited; sleeping {wait}s (attempt {attempt + 1}/5)...")
+                print(f"Rate limited at {start}; sleeping {wait}s ({attempt + 1}/5)...")
+                if attempt == 4:
+                    print("Still hitting 429 — likely daily quota. Stopping so you don't skip chunks.")
+                    raise
                 time.sleep(wait)
             else:
                 raise
